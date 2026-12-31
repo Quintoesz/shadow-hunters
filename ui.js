@@ -27,17 +27,41 @@
   const vak = '<span class="vak"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6"><path d="M2 8l4 4 8-9"/></svg></span>';
   const held = () => H.teken(s.held, S.rang(s.maxLevel));
 
-  // Eenvoudige tekeningen bij oefeningen waar geen passende foto voor is.
-  const been = (d, k) => '<path d="' + d + '" fill="none" stroke="' + (k || '#dba888') + '" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>';
-  const pijl = (d, kop) => '<path d="' + d + '" fill="none" stroke="#9cc8ff" stroke-width="4" stroke-linecap="round"/><path d="' + kop + '" fill="#9cc8ff"/>';
-  const tekst = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="#e6f0ff" font-size="14" font-family="Tekst,sans-serif"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + t + '</text>';
+  // Tekeningen: huid, kleding en decor hebben vaste kleuren, zodat elk lichaamsdeel herkenbaar blijft.
+  const HUID = '#e0b092', DONKER = '#b98668', BROEK = '#3f66b8', SHIRT = '#7b8fc0';
+  const lid = (d, k, b) => '<path d="' + d + '" fill="none" stroke="' + k + '" stroke-width="' + b + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  const vlak = (d, k) => '<path d="' + d + '" fill="' + k + '"/>';
+  const pijl = (d, kop) => lid(d, '#9cc8ff', 5) + vlak(kop, '#9cc8ff');
+  const tekst = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="#e6f0ff" font-size="15" font-family="Tekst,sans-serif"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + t + '</text>';
+  // Voet van opzij, tenen naar rechts, zool op y=0, enkel rond (20,-40).
+  const VOET = 'M4 -46C6 -34 -2 -26 -3 -14C-4 -3 2 0 12 0C26 0 32 -7 46 -6C58 -5 66 0 80 0C94 1 102 -3 101 -9C100 -16 88 -18 78 -21C62 -27 48 -36 42 -48Z';
+  const VOETOP = 'M4 -46C6 -34 -2 -26 -3 -14C-4 -3 2 0 12 0C26 0 32 -7 46 -6C56 -5 62 0 72 0C84 0 98 -14 102 -28C103 -36 94 -38 90 -32C86 -26 82 -23 76 -22C62 -27 48 -36 42 -48Z';
+  const kader = (h, label, x) => '<svg class="tek" viewBox="0 0 320 ' + h + '" role="img" aria-label="' + label + '">' + x + '</svg>';
   const TEK = {
-    knie: ['Je knie beweegt naar de muur terwijl je hiel op de grond blijft', '<path d="M262 10v170M20 180h280" stroke="#5b7fc4" stroke-width="6"/>' + been('M108 44L150 60L150 168L212 168', '#6f5648') + been('M150 46L238 82L156 168L216 168') + pijl('M178 40L222 58', 'M234 63l-18 1 7-15z') + tekst(30, 150, 'hiel blijft staan') + '<path d="M226 194h32" stroke="#9cc8ff" stroke-width="3"/>' + tekst(242, 212, 'cm', 'middle')],
-    zool: ['Je onderbeen ligt op je andere knie en je hand trekt de tenen naar je scheenbeen', been('M40 92L176 92') + been('M176 92L176 152') + been('M176 152L160 172', '#e8bfa3') + '<path d="M189 96q10 32 2 58" fill="none" stroke="#ff9d7a" stroke-width="5" stroke-linecap="round"/>' + pijl('M146 176Q112 160 106 130', 'M104 116l10 15-15 2z') + tekst(204, 122, 'hier voel') + tekst(204, 140, 'je de rek') + tekst(40, 70, 'onderbeen op je andere knie') + tekst(150, 202, 'trek je tenen naar je toe', 'middle')],
-    trap: ['Voorvoet op de trede met een handdoek onder de tenen, hiel laag en hiel hoog', [0, 160].map((x, i) => '<g transform="translate(' + x + ' 0)"><path d="M84 200v-44h70v44z" fill="#22335f"/><circle cx="124" cy="146" r="9" fill="#e6f0ff"/>' + (i ? been('M52 20L52 108L98 142L122 128') : been('M52 40L52 158L98 146L122 128')) + pijl(i ? 'M24 128V92' : 'M24 112V148', i ? 'M24 78l8 16H16z' : 'M24 162l8-16H16z') + '</g>').join('') + tekst(80, 218, 'zak langzaam', 'middle') + tekst(240, 218, 'duw omhoog', 'middle')]
+    zool: () => kader(236, 'Je zit op een stoel met je linkerenkel op je rechterknie',
+      vlak('M92 150h140v12H92zM100 162h10v62h-10zM214 162h10v62h-10z', '#22335f') + lid('M20 226h280', '#5b7fc4', 4) +
+      lid('M146 138L112 152L112 200', BROEK, 28) + vlak('M99 198h26v14c0 8-4 12-14 12s-14-4-14-12z', HUID) +
+      vlak('M134 60q26-12 52 0l8 84h-66z', SHIRT) + vlak('M152 40h16v18q-8 8-16 0z', DONKER) + '<circle cx="160" cy="28" r="19" fill="' + HUID + '"/>' + vlak('M140 28c-2-34 42-34 40 0-6-14-30-16-40 0z', '#4a2f22') +
+      lid('M176 142L232 148', BROEK, 28) + lid('M232 148L150 138', '#5b85dc', 24) + lid('M146 138L122 135', HUID, 17) + vlak('M130 126C116 124 100 118 90 112C80 108 74 118 80 126C90 138 106 146 128 145Z', HUID) +
+      lid('M134 70L98 92', SHIRT, 15) + lid('M98 92L112 124', HUID, 11) +
+      lid('M186 70L200 104', SHIRT, 15) + lid('M200 104L88 112', HUID, 11) + '<circle cx="86" cy="112" r="8" fill="' + DONKER + '"/>' +
+      tekst(10, 84, 'hand pakt') + tekst(10, 102, 'je tenen') + tekst(236, 112, 'linkerenkel') + tekst(236, 130, 'op je knie')) +
+      kader(226, 'Je voet van dichtbij: de hand trekt de tenen omhoog naar het scheenbeen en je voelt rek onder de voetboog',
+        lid('M88 -6L88 70', BROEK, 58) + '<g transform="translate(52 176) scale(1.65)">' + vlak('M5 -70L41 -70L42 -44L4 -44Z', HUID) + vlak(VOETOP, HUID) + '</g>' + lid('M84 180Q124 160 164 180', '#ff8a5e', 7) +
+        lid('M330 96L286 112', SHIRT, 30) + lid('M280 114L254 122', DONKER, 26) + ['M250 114L222 122', 'M252 124L218 136', 'M250 134L212 150'].map(d => lid(d, DONKER, 11)).join('') +
+        pijl('M218 98Q200 60 158 58', 'M142 58l20-10v21z') + tekst(140, 30, 'trek naar je scheenbeen') + tekst(124, 208, 'hier voel je de rek', 'middle') + tekst(20, 160, 'hiel')),
+    knie: () => kader(232, 'Je knie beweegt naar de muur terwijl je hiel op de grond blijft',
+      vlak('M249 8h16v184h-16z', '#33508f') + vlak('M10 192h300v6H10z', '#5b7fc4') +
+      '<g opacity=".38">' + lid('M150 150L152 76', HUID, 24) + lid('M152 74L86 44', BROEK, 34) + '</g>' +
+      lid('M152 152L226 88', HUID, 24) + lid('M232 84L138 34', BROEK, 34) + '<g transform="translate(130 192)">' + vlak(VOET, HUID) + '</g>' +
+      pijl('M170 104L196 100', 'M210 98l-18-6 3 18z') + lid('M233 208H248', '#9cc8ff', 4) + tekst(240, 226, 'meet dit in cm', 'middle') + tekst(20, 170, 'hiel blijft') + tekst(20, 188, 'op de grond')),
+    trap: () => kader(236, 'Voorvoet op de traptrede met een handdoek onder de tenen. Links zakt de hiel, rechts duw je hem omhoog', [0, 160].map((x, i) =>
+      '<g transform="translate(' + x + ' 0)">' + vlak('M80 154h70v52H80z', '#33508f') + '<circle cx="' + (i ? 130 : 121) + '" cy="145" r="9" fill="#e6f0ff"/><path d="M' + (i ? 130 : 121) + ' 145m-4 0a4 4 0 1 1 4 4" fill="none" stroke="#7b8fc0" stroke-width="2"/>' +
+      (i ? lid('M81 84L81 16', HUID, 24) + vlak('M69 76L93 76C98 98 108 116 122 126C134 130 150 122 152 130C153 138 138 138 128 141C120 152 108 158 99 152C90 146 90 128 80 120C70 114 56 114 54 102C53 92 66 92 69 76Z', HUID) + '' : lid('M48 124L46 34', HUID, 24) + '<g transform="translate(100 154) rotate(-14) scale(.86) translate(-72 0)">' + vlak(VOETOP, HUID) + '</g>') +
+      pijl(i ? 'M34 128V84' : 'M14 96V140', i ? 'M34 66l10 20H24z' : 'M14 158l10-20H4z') + '</g>').join('') + tekst(80, 226, 'zak langzaam', 'middle') + tekst(240, 226, 'duw omhoog', 'middle') + tekst(128, 100, 'handdoek', 'middle') + lid('M128 106L123 134', '#e6f0ff', 2))
   };
   function beeld(q) {
-    if (q.t) return '<svg class="tek" viewBox="0 0 320 226" role="img" aria-label="' + TEK[q.t][0] + '">' + TEK[q.t][1] + '</svg>';
+    if (q.t) return '<div style="display:grid;gap:8px">' + TEK[q.t]() + '</div>';
     if (q.f1) return '<div class="beelden een"><img src="foto/' + q.f1 + '.webp" alt="Houding"></div>';
     return q.f ? '<div class="beelden"><img src="foto/' + q.f + '-0.webp" alt="Beginhouding"><img src="foto/' + q.f + '-1.webp" alt="Eindhouding"></div>' : '';
   }
@@ -94,7 +118,7 @@
   // Lagen
   function lQuest() {
     const q = S.quest(s, vk(), open.id);
-    return '<div class="vel" role="dialog" aria-label="' + q.n + '"><div class="rij tus"><div><h1>' + q.n + '</h1><p class="xp" style="margin-top:4px">' + maat(q) + '</p></div></div>' + beeld(q) + '<p>' + q.i + '</p>' +
+    return '<div class="vel" role="dialog" aria-label="' + q.n + '"><div class="rij tus"><div><h1>' + q.n + '</h1><p class="xp" style="margin-top:4px">' + maat(q) + '</p></div></div>' + beeld(q) + (q.st ? '<ol>' + q.st.map(x => '<li>' + x + '</li>').join('') + '</ol>' : '') + '<p>' + q.i + '</p>' +
       (q.id === 'kracht' ? '<p class="mut">Niveau ' + q.niveau + ' van ' + S.NIVEAU.length + '. Tijdens de oefening mag de pijn hooguit 5 van 10 zijn, en de volgende ochtend weer gezakt.</p>' : '') +
       (q.dicht ? '<p class="b">Kies eerst je pijncijfer, dan past de app de oefening aan.</p>' : (q.timer && !q.done ? knop('timer', 'Start de timer', q.id) : '') + knop('tikDicht', q.done ? 'Terugdraaien' : 'Gedaan', q.id, q.timer || q.done ? 'knop stil' : 'knop')) + knop('dicht', 'Sluiten', null, 'tekst') + '</div>';
   }
