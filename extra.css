@@ -1,0 +1,20 @@
+/* Aanvulling op basis.css (overgenomen uit Schaduw Hunter) voor de iPhone. */
+body{overflow:hidden;-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+nav{padding-bottom:env(safe-area-inset-bottom)}nav svg{width:24px;height:24px}
+.top{padding-top:calc(env(safe-area-inset-top) + 18px)}
+.held{height:calc(env(safe-area-inset-top) + min(34vh,290px));padding-top:env(safe-area-inset-top)}
+.vel{padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}.vol .kol{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.vol .kol.boven{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 14px)}
+.pijn{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.pijn button{height:46px;border:1px solid var(--lijn);background:var(--vlak);text-align:center;font-weight:600}.pijn [aria-pressed=true]{background:#2f6fe0}
+.quest .info{width:100%;padding:8px 0}.quest .pijl{color:var(--gloed);font-size:22px;flex:none}
+.beelden{display:grid;grid-template-columns:1fr 1fr;gap:4px}.beelden.een{grid-template-columns:1fr}.beelden img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.tek{display:block;width:100%;background:#0a1735;border:1px solid var(--dun)}
+.klok{font-size:84px;text-shadow:0 0 26px #3a7cff}.fase{font:600 26px/1.2 Kop,sans-serif;text-align:center}
+ol,ul{margin:0;padding-left:22px;line-height:1.55}
+.link{color:#9cc8ff;text-decoration:underline;text-underline-offset:3px;min-height:46px}
+#melding{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);bottom:auto;transform:none;width:auto;z-index:9;margin:auto;max-width:520px;padding:13px 16px;background:#e6f0ff;color:#0a1530;font-weight:600;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none}#melding.aan{opacity:1;visibility:visible}
+.kiesbestand{position:relative}.kiesbestand input{position:absolute;inset:0;opacity:0;height:100%;margin:0}
+.trap{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.trap i{height:10px;background:#1a3164}.trap .a{background:var(--blauw)}
+.kleur{width:38px;height:38px;border:2px solid var(--dun)}.kleur[aria-pressed=true]{outline:3px solid #d9ecff;outline-offset:2px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}.wrap .optie{min-height:44px;padding:0 14px;border:1px solid var(--lijn);background:var(--vlak)}.wrap .optie[aria-pressed=true]{background:#2462cf}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
